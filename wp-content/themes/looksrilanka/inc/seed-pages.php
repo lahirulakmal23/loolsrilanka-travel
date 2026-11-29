@@ -112,7 +112,7 @@ function ls_seed_inner_pages() {
     ls_seed_field( 'ls_404_text', 'The page you are looking for has moved or no longer exists. Try a search, or start from one of these:', $o );
     ls_seed_field( 'ls_404_image', ls_seed_attachment( '2025/02/Ella-Home.jpg' ), $o );
     ls_seed_field( 'ls_404_links', ls_seed_rows( 'ls_404_links', array(
-        array( 'link' => ls_seed_link( '/tour/', 'Tour Itineraries' ) ),
+        array( 'link' => ls_seed_link( '/tour/', 'Itineraries' ) ),
         array( 'link' => ls_seed_link( '/destination/', 'Destinations' ) ),
         array( 'link' => ls_seed_link( '/contact-us/', 'Contact Us' ) ),
     ) ), $o );

@@ -18,7 +18,7 @@ if ( $term ) {
 <main id="primary" class="ls-page ls-listing">
     <?php
     get_template_part( 'template-parts/page-hero', null, array(
-        'heading' => $term ? $term->name : ( ls_option( 'it_list_heading' ) ?: 'Tour Itineraries' ),
+        'heading' => $term ? $term->name : ( ls_option( 'it_list_heading' ) ?: 'Itineraries' ),
         'text'    => $text,
         'image'   => ls_option( 'tour_page_banner' ),
         'crumbs'  => $crumbs,

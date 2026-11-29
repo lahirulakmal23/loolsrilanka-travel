@@ -187,7 +187,7 @@ function ls_social_icon( $network ) {
 function ls_footer_fallback( $args ) {
     $sets = array(
         'footer-explore' => array(
-            '/tour/'        => 'Tour Itineraries',
+            '/tour/'        => 'Itineraries',
             '/experiences/' => 'Experiences',
             '/destination/' => 'Destinations',
             '/blog/'        => 'Blog',
