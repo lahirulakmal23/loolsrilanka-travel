@@ -187,6 +187,64 @@ function ls_register_page_field_groups() {
         ),
     ) );
 
+    /* Partner agent (B2B) ----------------------------------------------- */
+    acf_add_local_field_group( array(
+        'key'        => 'group_ls_partner',
+        'title'      => 'Partner Agent Page (New Design)',
+        'menu_order' => -10,
+        'position'   => 'acf_after_title',
+        'location'   => $page_rule( 'page-partner-agent.php' ),
+        'fields'     => array_merge(
+            array( ls_tab( 'Hero' ) ),
+            ls_hero_fields( 'pa_hero' ),
+            array(
+                ls_f( 'image', 'pa_hero_image', 'Hero photo', array( 'return_format' => 'id', 'preview_size' => 'medium', 'instructions' => 'Landscape photo, at least 1600px wide. Leave empty to use the Featured Image.' ) ),
+                ls_f( 'link', 'pa_hero_btn_1', 'Button 1', array( 'wrapper' => array( 'width' => 50 ), 'instructions' => 'Use "#partner-form" as the URL to scroll to the application form.' ) ),
+                ls_f( 'link', 'pa_hero_btn_2', 'Button 2', array( 'wrapper' => array( 'width' => 50 ) ) ),
+
+                ls_tab( 'Trust strip' ),
+                ls_repeater( 'pa_trust', 'Trust points', array(
+                    ls_f( 'text', 'text', 'Text' ),
+                ), array( 'button_label' => 'Add point', 'instructions' => 'Short facts shown in a row under the hero, e.g. "200+ Partner Agencies".' ) ),
+
+                ls_tab( 'Benefits' ),
+                ls_f( 'text', 'pa_benefits_kicker', 'Small label', array( 'wrapper' => array( 'width' => 35 ) ) ),
+                ls_f( 'text', 'pa_benefits_heading', 'Heading', array( 'wrapper' => array( 'width' => 65 ) ) ),
+                ls_f( 'textarea', 'pa_benefits_text', 'Intro text', array( 'rows' => 2, 'new_lines' => '' ) ),
+                ls_repeater( 'pa_benefits', 'Benefits', array(
+                    ls_f( 'select', 'icon', 'Icon', array( 'choices' => ls_icon_choices(), 'default_value' => 'star', 'wrapper' => array( 'width' => 25 ) ) ),
+                    ls_f( 'text', 'title', 'Title', array( 'wrapper' => array( 'width' => 75 ) ) ),
+                    ls_f( 'textarea', 'text', 'Text', array( 'rows' => 2, 'new_lines' => '' ) ),
+                ), array( 'layout' => 'block', 'button_label' => 'Add benefit' ) ),
+
+                ls_tab( 'Getting started' ),
+                ls_f( 'text', 'pa_how_kicker', 'Small label', array( 'wrapper' => array( 'width' => 35 ) ) ),
+                ls_f( 'text', 'pa_how_heading', 'Heading', array( 'wrapper' => array( 'width' => 65 ) ) ),
+                ls_repeater( 'pa_steps', 'Steps', array(
+                    ls_f( 'text', 'title', 'Title' ),
+                    ls_f( 'textarea', 'text', 'Text', array( 'rows' => 2, 'new_lines' => '' ) ),
+                ), array( 'button_label' => 'Add step' ) ),
+
+                ls_tab( 'Testimonial' ),
+                ls_f( 'textarea', 'pa_testi_quote', 'Quote', array( 'rows' => 3, 'new_lines' => '', 'instructions' => 'Leave empty to hide this section.' ) ),
+                ls_f( 'text', 'pa_testi_name', 'Name and agency', array( 'wrapper' => array( 'width' => 50 ) ) ),
+                ls_f( 'text', 'pa_testi_trip', 'Detail line', array( 'wrapper' => array( 'width' => 50 ), 'instructions' => 'e.g. "Partner since 2019, Germany market".' ) ),
+                ls_f( 'image', 'pa_testi_photo', 'Photo (optional)', array( 'return_format' => 'id', 'preview_size' => 'thumbnail' ) ),
+
+                ls_tab( 'Application form' ),
+                ls_f( 'text', 'pa_form_heading', 'Form heading' ),
+                ls_f( 'textarea', 'pa_form_text', 'Form intro', array( 'rows' => 2, 'new_lines' => '' ) ),
+                ls_f( 'text', 'pa_form_shortcode', 'Form shortcode', array( 'instructions' => 'Contact Form 7 shortcode, e.g. [contact-form-7 id="abc123" title="Partner form"]. Leave empty to use the page content (editor below), or the travel-agent form from the Contact page.' ) ),
+                ls_f( 'text', 'pa_form_note', 'Small note under the form' ),
+                ls_f( 'image', 'pa_form_image', 'Form section background photo', array( 'return_format' => 'id', 'preview_size' => 'medium', 'instructions' => 'Shown behind the form with a dark fade. Leave empty for a plain dark band.' ) ),
+                ls_f( 'text', 'pa_side_heading', 'Side heading' ),
+                ls_f( 'textarea', 'pa_side_list', 'Side list', array( 'rows' => 4, 'new_lines' => '', 'instructions' => 'One point per line. Shown with ticks beside the form.' ) ),
+                ls_f( 'text', 'pa_email_label', 'Email line label', array( 'wrapper' => array( 'width' => 40 ) ) ),
+                ls_f( 'email', 'pa_email', 'Partner email', array( 'wrapper' => array( 'width' => 60 ), 'instructions' => 'Leave empty to use the site email from Site Settings.' ) ),
+            )
+        ),
+    ) );
+
     /* Tour (multi-day itinerary) -------------------------------------- */
     // The day-by-day "itinerary" repeater lives in the older "Tours" group (database);
     // this adds a "Tip" to each day without editing that group.

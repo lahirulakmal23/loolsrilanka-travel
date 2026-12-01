@@ -366,7 +366,7 @@ body:has(.ls-page > :is(.ls-hero, .ls-page-hero.has-image):first-child) .ls-head
 }
 
 body:has(.ls-page > :is(.ls-hero, .ls-page-hero.has-image):first-child) .ls-header:not(.is-scrolled, .is-open) .ls-logo img {
-    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35));
+    filter: none;
 }
 
 body:has(.ls-page > :is(.ls-hero, .ls-page-hero.has-image):first-child) .ls-header:not(.is-scrolled, .is-open) .ls-burger span {
@@ -7247,6 +7247,22 @@ a.ls-inspo-card:hover img {
     flex: 0 0 auto;
 }
 
+/* Preferred Destinations and Additional Services are full-width rows, one under the other;
+   the service options flow left to right like Accommodation. */
+.ls-tailor #plan .tm-section:has(.selct_multiselct-586),
+.ls-tailor #plan .tm-section:has([data-name="additional-services"]) {
+    grid-column: 1 / -1;
+}
+.ls-tailor #plan [data-name="additional-services"] .wpcf7-checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.ls-tailor #plan [data-name="additional-services"] .wpcf7-list-item {
+    flex: 0 0 auto;
+}
+
 /* Keep longer experience names inside the five-column desktop grid. */
 .ls-tailor #plan [data-name="travel-experience"] .wpcf7-list-item label {
     width: 100%;
@@ -7471,4 +7487,277 @@ a.ls-inspo-card:hover img {
         height: 40px;
         font-size: 16px;
     }
+}
+
+/* Partner agent page ------------------------------------------------------- */
+
+.ls-pa-trust {
+    background: var(--ls-navy);
+    color: rgba(255, 255, 255, .82);
+}
+
+.ls-pa-trust ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 36px;
+    margin: 0 auto;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    list-style: none;
+    font-size: .86rem;
+}
+
+.ls-pa-trust li::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--ls-accent);
+    vertical-align: middle;
+}
+
+.ls-pa-benefit {
+    padding: 26px;
+    background: var(--ls-light);
+    border: 1px solid var(--ls-light-2);
+    border-radius: var(--ls-radius-card);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.ls-pa-benefit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(var(--ls-navy-rgb), .08);
+}
+
+.ls-pa-benefit .ls-ico {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    color: var(--ls-accent);
+}
+
+.ls-page .ls-pa-benefit h3 {
+    margin: 0 0 8px;
+    font-family: var(--ls-sans);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ls-page .ls-pa-benefit p {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--ls-muted);
+}
+
+.ls-pa-quote {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 34px;
+    background: var(--ls-light);
+    border: 1px solid var(--ls-light-2);
+    border-radius: var(--ls-radius-card);
+}
+
+.ls-pa-stars {
+    margin-bottom: 14px;
+    color: var(--ls-accent);
+    letter-spacing: 2px;
+}
+
+.ls-pa-quote blockquote {
+    margin: 0;
+}
+
+.ls-page .ls-pa-quote blockquote p {
+    font-family: var(--ls-serif);
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.ls-pa-quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.ls-pa-avatar {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ls-pa-quote figcaption strong {
+    display: block;
+    font-size: .92rem;
+    color: var(--ls-blue);
+}
+
+.ls-pa-quote figcaption small {
+    display: block;
+    font-size: .8rem;
+    color: #777;
+}
+
+.ls-pa-form-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--ls-navy);
+}
+
+.ls-pa-form-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+}
+
+.ls-pa-form-section.has-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(var(--ls-navy-rgb), .94) 0%, rgba(var(--ls-navy-rgb), .82) 55%, rgba(var(--ls-navy-rgb), .65) 100%);
+}
+
+.ls-pa-form-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+    align-items: start;
+}
+
+.ls-pa-side {
+    color: rgba(255, 255, 255, .85);
+}
+
+.ls-page .ls-pa-side h3 {
+    margin: 0 0 14px;
+    font-family: var(--ls-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ls-white);
+}
+
+.ls-pa-side ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+    font-size: .9rem;
+}
+
+.ls-pa-side li {
+    position: relative;
+    padding-left: 24px;
+}
+
+.ls-pa-side li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--ls-accent);
+}
+
+.ls-pa-email {
+    margin: 0;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+}
+
+.ls-pa-email a {
+    color: var(--ls-accent);
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+    .ls-pa-form-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ls-pa-trust ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .ls-pa-benefit,
+    .ls-pa-quote {
+        padding: 22px;
+    }
+
+    .ls-page-hero .ls-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ls-page-hero .ls-actions .ls-btn {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .ls-grid-4.ls-pa-benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tailor-Made: Preferred Destinations matches the 44px text inputs (e.g. "If Other"),
+   and its selected tags / placeholder sit centred with equal space above and below. */
+.ls-tailor #plan .selct_multiselct-586 .select2-container--default .select2-selection--multiple {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 9px !important;
+}
+.ls-tailor #plan .selct_multiselct-586 .select2-selection--multiple .select2-selection__rendered {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+    padding: 7px 15px;
+    box-sizing: border-box;
+}
+.ls-tailor #plan .selct_multiselct-586 .select2-selection--multiple .select2-selection__choice {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    margin: 0;
+    padding: 0 8px;
+    line-height: 1;
+    box-sizing: border-box;
+}
+.ls-tailor #plan .selct_multiselct-586 .select2-selection--multiple .select2-search--inline {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+.ls-tailor #plan .selct_multiselct-586 .select2-selection--multiple input.select2-search__field {
+    height: 28px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 28px;
+    border: 0;
 }

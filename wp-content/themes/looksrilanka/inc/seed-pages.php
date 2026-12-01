@@ -4,6 +4,61 @@
  * listing pages, tours, destinations and experiences). Called from
  * ls_seed_content(); like the rest of the seed it only fills empty fields.
  */
+/**
+ * Creates the partner application form in Contact Form 7 (once) and returns
+ * its shortcode. Mail goes to the site admin email; change it under
+ * Contact → Contact Forms → "Partner agent application" → Mail.
+ */
+function ls_seed_partner_form() {
+    if ( ! class_exists( 'WPCF7_ContactForm' ) ) {
+        return '';
+    }
+
+    $title    = 'Partner agent application';
+    $existing = get_posts( array(
+        'post_type'      => 'wpcf7_contact_form',
+        'post_status'    => 'publish',
+        'title'          => $title,
+        'posts_per_page' => 1,
+    ) );
+    if ( $existing ) {
+        $form = WPCF7_ContactForm::get_instance( $existing[0]->ID );
+        return $form ? $form->shortcode() : '';
+    }
+
+    $markup = <<<'FORM'
+<div class="row">
+<div class="col-12 col-md-6"><label class="form-label">Agency name</label>[text* agency-name autocomplete:organization placeholder "Your agency"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Contact person</label>[text* your-name autocomplete:name placeholder "Full name"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Business email</label>[email* your-email autocomplete:email placeholder "name@agency.com"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Phone / WhatsApp</label>[tel* your-phone autocomplete:tel placeholder "+1 234 567 8901"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Agency website</label>[text agency-website placeholder "www.agency.com"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Country / primary market</label>[text* agency-market placeholder "e.g. Germany, FIT market"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Typical group size</label>[select group-size "1-4 (FIT / private)" "5-15 (small group)" "16+ (series / MICE)"]</div>
+<div class="col-12 col-md-6"><label class="form-label">Est. Sri Lanka bookings per year</label>[select yearly-bookings "Just starting out" "1-10 groups" "11-30 groups" "30+ groups"]</div>
+<div class="col-12"><label class="form-label">What do you need from us?</label>[textarea your-message x4 placeholder "Net rate sheet, sample itineraries, exclusivity terms, etc."]</div>
+<div class="col-12">[submit class:ls-btn class:ls-btn-primary "Submit Partner Application"]</div>
+</div>
+FORM;
+
+    $form = WPCF7_ContactForm::get_template( array( 'title' => $title ) );
+    $props = $form->get_properties();
+    $props['form'] = $markup;
+    $props['mail'] = array_merge( (array) $props['mail'], array(
+        'subject'            => '[_site_title] Partner application: [agency-name]',
+        'sender'             => '[agency-name] <info@looksrilankatours.com>',
+        'recipient'          => 'info@looksrilankatours.com',
+        'body'               => (string) file_get_contents( get_template_directory() . '/inc/partner-mail.html' ),
+        'additional_headers' => 'Reply-To: [your-email]',
+        'use_html'           => 1,
+        'exclude_blank'      => 0,
+    ) );
+    $form->set_properties( $props );
+    $form->save();
+
+    return $form->id() ? $form->shortcode() : '';
+}
+
 function ls_seed_inner_pages() {
     $o         = 'option';
     $tour_form = '[contact-form-7 id="69fc35b" title="Tour page form"]';
@@ -276,6 +331,76 @@ function ls_seed_inner_pages() {
             array( 'question' => 'Do I need to pay to get a quote?', 'answer' => 'No. Quotes and draft itineraries are free.' ),
         ) ), $id );
         ls_seed_field( 'ct_faq_link', ls_seed_link( '/faq/', 'See all FAQs →' ), $id );
+    }
+
+    /* Partner agent (B2B) ------------------------------------------------ */
+
+    $partner = get_page_by_path( 'partner-agent' );
+    if ( ! $partner ) {
+        $partner_id = wp_insert_post( array(
+            'post_type'    => 'page',
+            'post_status'  => 'publish',
+            'post_title'   => 'Become a Partner Agent',
+            'post_name'    => 'partner-agent',
+            'post_content' => '',
+        ) );
+        $partner = $partner_id && ! is_wp_error( $partner_id ) ? get_post( $partner_id ) : null;
+    }
+    if ( $partner ) {
+        $id = $partner->ID;
+        if ( ! get_page_template_slug( $id ) ) {
+            update_post_meta( $id, '_wp_page_template', 'page-partner-agent.php' );
+        }
+
+        ls_seed_field( 'pa_hero_kicker', 'For Travel Agencies & Tour Operators', $id );
+        ls_seed_field( 'pa_hero_heading', 'Selling Sri Lanka? Let us run the ground so you don\'t have to.', $id );
+        ls_seed_field( 'pa_hero_text', 'We work as a licensed B2B ground handler for agencies worldwide: net rates, white-label itineraries and one operations contact for every client you send.', $id );
+        ls_seed_field( 'pa_hero_image', ls_seed_attachment( '2025/02/Front-Nuwaraeliya.jpg' ), $id );
+        ls_seed_field( 'pa_hero_btn_1', ls_seed_link( '/partner-agent/#partner-form', 'Apply to Partner' ), $id );
+        ls_seed_field( 'pa_hero_btn_2', ls_seed_link( '/partner-agent/#benefits', 'See What\'s Included' ), $id );
+        ls_seed_field( 'pa_trust', ls_seed_rows( 'pa_trust', array(
+            array( 'text' => 'Trusted by partner agencies' ),
+            array( 'text' => 'Licensed ground handler' ),
+            array( 'text' => 'Quotes in 1 business day' ),
+            array( 'text' => 'Dedicated ops contact' ),
+        ) ), $id );
+        ls_seed_field( 'pa_benefits_kicker', 'What you get', $id );
+        ls_seed_field( 'pa_benefits_heading', 'Built for agencies, not just one traveller at a time', $id );
+        ls_seed_field( 'pa_benefits_text', 'Everything below is standard for every partner, with no minimum booking volume to get started.', $id );
+        ls_seed_field( 'pa_benefits', ls_seed_rows( 'pa_benefits', array(
+            array( 'icon' => 'tag', 'title' => 'Net rate sheets', 'text' => 'Transparent, itemised net pricing updated quarterly, with no markup guesswork.' ),
+            array( 'icon' => 'map', 'title' => 'White-label documents', 'text' => 'Itineraries and vouchers branded with your agency\'s name, not ours.' ),
+            array( 'icon' => 'support', 'title' => 'One ops contact', 'text' => 'A named person who knows your bookings, not a shared inbox or call queue.' ),
+            array( 'icon' => 'shield', 'title' => '24/7 in-country support', 'text' => 'Real-time rerouting and emergency support while your clients are on the ground.' ),
+        ) ), $id );
+        ls_seed_field( 'pa_how_kicker', 'Getting started', $id );
+        ls_seed_field( 'pa_how_heading', 'From application to your first confirmed group', $id );
+        ls_seed_field( 'pa_steps', ls_seed_rows( 'pa_steps', array(
+            array( 'title' => 'Apply below', 'text' => 'Tell us your market and typical group size. It takes under 3 minutes.' ),
+            array( 'title' => 'Rate sheet & sample itineraries', 'text' => 'We send net rates and 2-3 sample routes matched to your clients.' ),
+            array( 'title' => 'Quote your first group', 'text' => 'Send us dates and headcount and we turn quotes around in 1 business day.' ),
+            array( 'title' => 'We run the ground', 'text' => 'Guides, vehicles and hotels are handled; you manage the client relationship.' ),
+        ) ), $id );
+        ls_seed_field( 'pa_form_heading', 'Apply to become a partner', $id );
+        ls_seed_field( 'pa_form_text', 'We\'ll review your application and reply with rate sheets within one business day.', $id );
+        ls_seed_field( 'pa_form_note', 'No cost to apply. Rate sheets sent under NDA on request.', $id );
+        ls_seed_field( 'pa_form_image', ls_seed_attachment( '2025/02/Kandy-Home-01.jpg' ), $id );
+        ls_seed_field( 'pa_side_heading', 'Why agencies stay with us', $id );
+        ls_seed_field( 'pa_side_list', "No minimum volume commitment\nNet rates reviewed quarterly, never mid-season\nThe same guide network we use for our own trips\nDirect WhatsApp line to operations during active trips", $id );
+        ls_seed_field( 'pa_email_label', 'Prefer email?', $id );
+        $partner_form = ls_seed_partner_form();
+        if ( $partner_form ) {
+            ls_seed_field( 'pa_form_shortcode', $partner_form, $id );
+        }
+
+        // Point the homepage "Become a Partner Agent" button at the new page (only while it still has the old Contact link).
+        $front = (int) get_option( 'page_on_front' );
+        if ( $front ) {
+            $btn = get_field( 'hp_b2b_btn', $front );
+            if ( is_array( $btn ) && untrailingslashit( (string) ( $btn['url'] ?? '' ) ) === untrailingslashit( home_url( '/contact-us/' ) ) ) {
+                update_field( 'field_ls_hp_b2b_btn', ls_seed_link( '/partner-agent/', (string) ( $btn['title'] ?: 'Become a Partner Agent' ) ), $front );
+            }
+        }
     }
 
     /* Tailor-made -------------------------------------------------------- */

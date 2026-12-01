@@ -177,7 +177,7 @@ function ls_seed_content() {
         ls_seed_field( 'hp_b2b_show', 1, $front );
         ls_seed_field( 'hp_b2b_heading', 'Selling Sri Lanka to your clients? Let us run the ground.', $front );
         ls_seed_field( 'hp_b2b_text', 'We partner with international travel agents: tailored itineraries, competitive rates and one operations contact for every group you send.', $front );
-        ls_seed_field( 'hp_b2b_btn', ls_seed_link( '/contact-us/', 'Become a Partner Agent' ), $front );
+        ls_seed_field( 'hp_b2b_btn', ls_seed_link( '/partner-agent/', 'Become a Partner Agent' ), $front );
         ls_seed_field( 'hp_b2b_image', ls_seed_attachment( '2025/02/Front-Nuwaraeliya.jpg' ), $front );
 
         ls_seed_field( 'hp_exp_show', 1, $front );
